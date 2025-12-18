@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://brh0ijmcjkxev"]
+
+[ext_resource type="Script" uid="uid://chk5l5wrhycnq" path="res://Scripts/dropping_item.gd" id="1_q6dhv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qq6vy"]
+size = Vector2(35, 73)
+
+[node name="Dropping item" type="Area2D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_q6dhv")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -17.0
+offset_top = -35.0
+offset_right = 18.0
+offset_bottom = 38.0
+color = Color(0.239216, 0.803922, 0.133333, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 1.5)
+shape = SubResource("RectangleShape2D_qq6vy")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
